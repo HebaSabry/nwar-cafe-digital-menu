@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منيو كافيه نوار </title>
+  <style>
+
+
+    body { font-family: Arial; background: #f7f7f7; margin:0; padding:20px; direction:rtl; }
+    /* قسم الغلاف */
+.hero-section {
+    
+    height: 400px;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("images/غلاف.jpg") center/cover no-repeat; 
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    text-align: center;
+
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 3px solid #d4af37;
+    margin-bottom: 25px;
+    
+}
+
+
+.whatsapp-btn {
+  display: inline-block;
+  background-color:#1b4332;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+  background-color: #d4af37;
+  color:#1b4332;
+}
+    h1 { text-align:center; color:#ffffff;font-weight: bold; font-size: 2,5rem; margin:0;margin-bottom: 10px;letter-spacing: 1px; }
+    .categories { display:flex; justify-content:center; gap:10px; margin:20px 0; flex-wrap:wrap; }
+    .categories button { padding:10px 20px; border:none; background:#e91e63; color:#fff; border-radius:5px; cursor:pointer; }
+    .categories button:hover, .categories button.active { background:#d81b60; }
+    .menu { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px; }
+    .dish { background:#fff; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.2s; }
+    .dish:hover { transform:scale(1.05); }
+    .dish img { width:100%; height:200px; object-fit:cover; }
+    .dish-content { padding:15px; }
+    .dish-content h2 { margin:0 0 10px 0; font-size:18px; color:#444; }
+    .dish-content p { margin:5px 0; color:#666; }
+    .price { font-weight:bold; color:#ff0000; }
+  </style>
+</head>
+<body>
+    <header class="hero-section">
+        <div class="overlay"></div>
+        <div class="header-content">
+            <img src="images/logo.jpg" alt="كافيه نوار" class="logo">
+            <h1>كافيه نوار</h1>
+            <a href="https://wa.me/201234567890" class="whatsapp-btn">اطلب عبر واتساب</a>
+        </div>
+
+    </header>
+
+<div class="categories">
+  <button class="active" onclick="filterCategory('all', this)">الكل</button>
+
+  <button onclick="filterCategory('drinks', this)">المشروبات</button>
+  <button onclick="filterCategory('dessert', this)">الحلويات</button>
+</div>
+
+<div class="menu" id="menu"></div>
+
+<script>
+const dishes = [{
+    name : "ايس موكا",
+    desc: "ايس موكا لذيذ يجمع بين القهوة والشوكولاتة.",
+    price: 70,
+    category: "drinks",
+    img: "images/ايس موكا.jpg"
+},
+{
+    name: "قهوة تركية",
+    desc: "قهوة تركية أصلية مع نكهة غنية ورائحة مميزة.",
+    price: 50,
+    category: "drinks",
+    img: "images/قهوة تركية.jpg"
+    },
+    {
+    name: "كابتشينو",
+    desc: "كابتشينو كريمي مع رغوة الحليب الطازجة.",
+    price: 75,
+    category: "drinks",
+    img: "images/كابتشينو.jpg"
+    },
+    {
+    name: "اسبريسو",
+    desc: "اسبريسو قوي ومركز مع نكهة غنية.",
+    price: 60,
+    category: "drinks",
+    img: "images/اسبريسو.jpg"
+},
+{
+    name: "تشيز كيك",
+    desc: "تشيز كيك كريمي مع قاعدة بسكويت مقرمشة.",
+    price: 110,
+    category: "dessert",
+    img: "images/تشيز كيك.jpg"
+},
+{
+    name: "براوني",
+    desc: "براوني شوكولاتة غني مع قطع الشوكولاتة.",
+    price: 90,
+    category: "dessert",
+    img: "images/براونيز.jpg"
+},
+{
+    name: "تيراميسو",
+    desc: "تيراميسو إيطالي كلاسيكي مع طبقات من البسكويت والقهوة والكريمة.",
+    price: 95,
+    category: "dessert",
+    img: "images/تيراميسو.jpg"
+},
+{
+    name: "موكا",
+    desc: "موكا لذيذ يجمع بين القهوة والشوكولاتة.",
+    price: 70,
+    category: "drinks",
+    img: "images/موكا.jpg"
+},
+{
+    name: "لاتيه",
+    desc: "لاتيه ناعم مع حليب ساخن وقهوة إسبريسو.",
+    price: 18,
+    category: "drinks",
+    img: "images/لاتيه.jpg"
+},
+{
+    name: "كب كيك",
+    desc: "كب كيك لذيذ مع نكهات متنوعة مثل الفانيليا والشوكولاتة.",
+    price: 35,
+    category: "dessert",
+    img: "images/كب كيك.jpg"
+
+},
+{
+    name: "فلات وايت",
+    desc: "فلات وايت ناعم مع حليب مخفوق وقهوة إسبريسو.",
+    price: 90,
+    category: "drinks",
+    img: "images/فلات وايت.jpg"
+},
+{
+    name: "ماكياتو",
+    desc: "ماكياتو قوي مع لمسة من الحليب الساخن.",
+    price: 18,
+    category: "drinks",
+    img: "images/ماكياتو.jpg",
+    
+},
+{
+    name: "كيك شيكولاته",
+    desc: "كيك شيكولاته غني مع طبقات من الشوكولاتة.",
+    price: 30,
+    category: "dessert",
+    img: "images/كيك شيكولاته.jpg"
+
+},
+{
+    name: "كرواسون",
+    desc: "كروسان فرنسي طازج مع زبدة لذيذة.",
+    price: 50,
+    category: "dessert",
+    img: "images/كرواسون.jpg"
+},
+{
+    name :"وافل",
+    desc: "وافل مقرمش مع طبقة من العسل أو الشوكولاتة.",
+    price: 90,
+    category: "dessert",
+    img: "images/وافل.jpg"
+
+},
+
+{
+    name : "كريب",
+    desc: "كريب رقيق مع حشوات متنوعة مثل الفواكه أو الشوكولاتة.",
+    price: 90,
+    category: "dessert",
+    img: "images/كريب.jpg"
+
+},
+{
+    name: "تشيز كيك توت",
+    desc: "تشيز كيك توت لذيذ مع طبقة من التوت الطازج.",
+    price: 110,
+    category: "dessert",
+    img: "images/تشيز كيك توت.jpg"
+
+},
+
+];
+
+const menuDiv = document.getElementById("menu");
+
+function displayDishes(filter='all') {
+  menuDiv.innerHTML = "";
+  const filteredDishes = filter==='all'? dishes : dishes.filter(d => d.category===filter);
+  filteredDishes.forEach(dish => {
+    const dishDiv = document.createElement("div");
+    dishDiv.className = "dish";
+    dishDiv.innerHTML = `
+      <img src="${dish.img}" alt="${dish.name}">
+      <div class="dish-content">
+        <h2>${dish.name}</h2>
+        <p>${dish.desc}</p>
+        <p class="price">${dish.price} جنيه</p>
+      </div>
+    `;
+    menuDiv.appendChild(dishDiv);
+  });
+}
+
+function filterCategory(cat, btn) {
+  document.querySelectorAll(".categories button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  displayDishes(cat);
+}
+
+// عرض كل الأطباق في البداية
+displayDishes();
+</script>
+
+</body>
+</html>
